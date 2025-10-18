@@ -1,0 +1,36 @@
+<!-- Figure 4.3: Chatbot Interface Code -->
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AI Chatbot</title>
+  <style>
+    body { font-family: Arial; background: #f0f0f0; }
+    .chatbox { width: 400px; margin: 30px auto; background: white; padding: 10px; border-radius: 10px; }
+    #messages { height: 300px; overflow-y: auto; border: 1px solid #ccc; margin-bottom: 10px; padding: 5px; }
+    input { width: 80%; padding: 5px; }
+    button { padding: 6px 10px; background: #0066cc; color: white; border: none; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="chatbox">
+    <h3>AI Customer Support</h3>
+    <div id="messages"></div>
+    <input type="text" id="userInput" placeholder="Ask me anything...">
+    <button onclick="sendMessage()">Send</button>
+  </div>
+
+  <script>
+    async function sendMessage() {
+      const input = document.getElementById("userInput");
+      const message = input.value.trim();
+      if (!message) return;
+
+      const msgContainer = document.getElementById("messages");
+      msgContainer.innerHTML += `<p><b>You:</b> ${message}</p>`;
+      input.value = "";
+
+      msgContainer.innerHTML += `<p><b>Bot:</b> Let me think about that...</p>`;
+    }
+  </script>
+</body>
+</html>
